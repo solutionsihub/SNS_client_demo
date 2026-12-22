@@ -11,6 +11,7 @@ import retailReturnBanner from '../assets/Retail E-commerce return, refund & rev
 import finopsBanner from '../assets/finops-banner.jpg';
 import finopsWorkflow from '../assets/finops-WF.jpg';
 import demandForecastingBanner from '../assets/Demand Forecasting.png';
+import versegrcBanner from '../assets/versegrc-banner.jpg';
 
 export const domains: Domain[] = [
   {
@@ -19,7 +20,7 @@ export const domains: Domain[] = [
     description: "Discover SNS Square's compliance products and solution.",
     iconName: 'ShieldCheck',
     featured: true,
-    products: ['comp-06', 'comp-08', 'comp-09', 'comp-07'],
+    products: ['comp-06', 'comp-08', 'comp-09', 'comp-07', 'comp-10'],
   },
   {
     id: 'ai-automation',
@@ -388,6 +389,7 @@ export const products: Product[] = [
     tags: ['Returns','Fraud Detection', 'Image Detection', 'AI'],
     heroImageUrl: retailReturnBanner,
     siteUrl: 'https://retail-chatbot.snssquare.com/customer/login',
+    deckUrl: '/decks/retail-reverse-logistics-deck.pdf',
   },
   {
     id: 'comp-09',
@@ -420,6 +422,44 @@ export const products: Product[] = [
     tags: ['AI', 'Compliance', 'Governance', 'Security'],
     heroImageUrl: '/images/ai_compliance_assistant.png',
     demoUrl: 'https://drive.google.com/file/d/1UyxpLh6PkeNk0VzxBP1lcQt-CYAJfMTB/preview'
+  },
+  {
+    id: 'comp-10',
+    name: 'VerseGRC - AI Powered Governance, Risk & Compliance Platform',
+    slug: 'versegrc-ai-powered-governance-risk-compliance-platform',
+    domainId: 'compliance',
+    category: 'Governance, Risk & Compliance',
+    shortDescription: 'AI-assisted GRC platform that brings policies, risks, audits, nonconformities, evidence, KPIs and live cloud-control checks into one system, so every entity in an organization can see where it stands on ISO 27001 and who needs to act next.',
+    useCase: 'AI-assisted GRC platform that manages the full compliance lifecycle across every entity of an organization, from policy approval to audit findings to monthly KPIs.\n\nMaps risks to ISO/IEC 27001 clauses and Annex A controls with AI suggestions, links evidence to policies and audit checklist items, and keeps a complete audit trail of who did what.\n\nChecks connected systems such as AWS, GitHub, Jira, Slack and ServiceNow against compliance controls, and shows the results in a single compliance overview.\n\nControls access with roles and entity-level permissions, so each person sees and changes only what their role allows.',
+    descriptionPoints: [
+      'Policy & Risk Management takes policies through draft, review, approval and periodic renewal with named reviewers and approvers, and keeps a risk register with scoring, acceptance workflow, evidence and history for every entity.',
+      'AI-Assisted ISO 27001 Mapping suggests the relevant ISO/IEC 27001 clauses and Annex A controls for a risk, drafts audit checklist items from a chosen framework, and proposes evidence for policies, with the person always reviewing before anything is saved.',
+      'Audit & Nonconformity Management schedules audits, assigns internal and external auditors with time-limited access, tracks checklist items and evidence, and follows each finding from raising to remediation, verification and closure with deadlines and reminders.',
+      'Monthly KPI Tracking lets each entity enter, submit and approve its ISO 27001 KPIs, names an owner for every KPI, rolls the figures up across entities, and emails owners when a KPI is off target.',
+      'Live Compliance Connectors run control checks on AWS, GitHub, Jira, Slack and ServiceNow, store the results as evidence, and show an overall compliance score alongside the manual records.',
+      'Secure, Auditable Access uses role-based permissions limited to the entities a person works in, multi-factor sign-in, an audit log of every change, and personal data export and erasure for privacy requests.'
+    ],
+    keyCapabilities: [
+      'Policy Lifecycle & Approval Workflow',
+      'Risk Register & Risk Acceptance',
+      'AI ISO 27001 Clause & Control Mapping',
+      'Audit Planning & Auditor Access Control',
+      'AI Audit Checklist Suggestions',
+      'Nonconformity Tracking & Reminders',
+      'Evidence Repository & Evidence Mapping',
+      'KPI Dashboard with Owner Notifications',
+      'Statement of Applicability',
+      'Cloud & DevOps Connector Checks',
+      'Role-Based Access by Entity',
+      'Audit Trail & Privacy Controls',
+      'Compliance Reports by Email'
+    ],
+    status: 'Active',
+    featured: true,
+    isNew: true,
+    tags: ['GRC', 'ISO 27001', 'Compliance', 'Risk Management', 'AI'],
+    heroImageUrl: versegrcBanner,
+    siteUrl: 'https://verse-grc.snssquare.com/login',
   },
   {
     id: 'finance-01',

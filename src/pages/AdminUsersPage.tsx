@@ -22,11 +22,16 @@ const permissionColumns: { key: PermissionKey; label: string }[] = [
   { key: 'visible', label: 'Visible' },
   ...actionLabels.map(action => ({ key: action.key, label: columnLabels[action.key] }))
 ];
-const categoryOrder = ['security', 'compliance', 'retail', 'supply-chain', 'finance', 'insurance', 'telecom', 'edtech'];
+const categoryOrder = ['compliance', 'security', 'retail', 'finance', 'insurance', 'telecom', 'supply-chain', 'edtech'];
+const categoryRank = (domainId: string) => {
+  const index = categoryOrder.indexOf(domainId);
+  return index === -1 ? categoryOrder.length : index;
+};
+const orderedProducts = [...products].sort((a, b) => categoryRank(a.domainId) - categoryRank(b.domainId));
 const categories = categoryOrder.flatMap(id => {
   const domain = domains.find(item => item.id === id);
   return domain && products.some(product => product.domainId === id)
-    ? [{ id, label: id === 'security' ? 'Security' : domain.name }]
+    ? [{ id, label: id === 'Infosec' ? 'Infosec' : domain.name }]
     : [];
 });
 
@@ -96,7 +101,7 @@ export default function AdminUsersPage() {
     `${user.name} ${user.email}`.toLowerCase().includes(memberSearch.trim().toLowerCase())
   );
   const solutionQuery = solutionSearch.trim().toLowerCase();
-  const categoryProducts = selectedCategory === 'all' ? products : products.filter(product => product.domainId === selectedCategory);
+  const categoryProducts = selectedCategory === 'all' ? orderedProducts : orderedProducts.filter(product => product.domainId === selectedCategory);
   const matchingProducts = categoryProducts.filter(product =>
     !solutionQuery || `${product.name} ${product.category} ${product.domainId}`.toLowerCase().includes(solutionQuery)
   );

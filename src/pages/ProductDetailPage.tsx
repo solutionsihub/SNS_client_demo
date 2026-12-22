@@ -109,7 +109,7 @@ export default function ProductDetailPage() {
                     window.open(product.deckUrl, '_blank', 'noopener,noreferrer');
                   }
                 }}
-                className="btn-secondary-action"
+                className="btn-primary-action"
               >
                 View Deck
               </button>
